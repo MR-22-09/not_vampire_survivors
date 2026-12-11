@@ -11,28 +11,33 @@ func main() {
 	var tempo int
 	
 	var jogador Player
-	var inimigos []Inimigo
-	
-	inimigos = append(inimigos,Inimigo{Jogador: &jogador})
-	inimigos = append(inimigos,Inimigo{Jogador: &jogador})
-	inimigos[0].Respawn()
-	inimigos[1].Respawn()
-	jogador.X, jogador.Y = 468, 468
-	jogador.tiros = append(jogador.tiros,jogador.Tiro(&inimigos[0]))
-	jogador.tiros = append(jogador.tiros,jogador.Tiro(&inimigos[1]))
+	jogador.I=[]Inimigo{}
+	jogador.I = append(jogador.I,Inimigo{Jogador: &jogador})
+	jogador.I = append(jogador.I,Inimigo{Jogador: &jogador})
+	jogador.I[0].Respawn()
+	jogador.I[1].Respawn()
 	jogador.Velocidade = 5
 	jogador.Textura = rl.LoadTexture("img/player.png")
+	jogador.X, jogador.Y = 468, 468
+	
+	jogador.tiros = append(jogador.tiros,jogador.Tiro(&jogador.I))
+	jogador.tiros = append(jogador.tiros,jogador.Tiro(&jogador.I))
+
 	for !rl.WindowShouldClose() {
 		tempo+=1
 		Mover_Jogador(&jogador)
-		inimigos[0].Desenhar_Inimigo()
-		inimigos[1].Desenhar_Inimigo()
+		if tempo%600==0{
+			jogador.I = append(jogador.I,Inimigo{Jogador: &jogador})
+			jogador.I[len(jogador.I)-1].Respawn()
+		}
 		rl.BeginDrawing()
-		rl.ClearBackground(rl.Black)
-		jogador.Desenhar_Jogador()
-		jogador.Desenhar_tiro(0,tempo)
-		jogador.Desenhar_tiro(1,tempo)
-		
+			rl.ClearBackground(rl.Black)
+			for i:= range jogador.I{
+				jogador.I[i].Desenhar_Inimigo()
+			}
+			jogador.Desenhar_tiro(0,tempo)
+			jogador.Desenhar_tiro(1,tempo)
+			jogador.Desenhar_Jogador()
 		rl.EndDrawing()
 	}
 
