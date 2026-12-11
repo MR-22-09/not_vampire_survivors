@@ -24,7 +24,7 @@ func (i *Inimigo) Desenhar_Inimigo(){
 	}
 	i.X+= float32(math.Cos(Angulo*rl.Deg2rad))*2                                                                                                                                                                                        
 	i.Y+= float32(math.Sin(Angulo*rl.Deg2rad))*2
-	if rl.CheckCollisionRecs(rl.Rectangle{X: i.Jogador.X, Y: i.Jogador.Y,Width: 40,Height: 40},rl.Rectangle{X: i.X, Y: i.Y, Width: 30, Height: 30}){
+	if rl.CheckCollisionRecs(rl.Rectangle{X: i.Jogador.X, Y: i.Jogador.Y+5,Width: 40,Height: 40},rl.Rectangle{X: i.X, Y: i.Y, Width: 30, Height: 30}){
 		i.Jogador.X,i.Jogador.Y=468,468
 	}
 
@@ -32,20 +32,21 @@ func (i *Inimigo) Desenhar_Inimigo(){
 
 func(i *Inimigo) Respawn(){
 	aleatorio:=rand.Int31n(4)
-	aleatorio2:=float32(rand.Int31n(781)+100)
+	aleatorio2:=float32(rand.Int31n(1201)-100)
 	switch aleatorio {
 	case 0:
-		i.X=100
+		i.X=-100
 		i.Y=aleatorio2
 	case 1:
-		i.X=900
+		i.X=1100
 		i.Y=aleatorio2
 	case 2:
-		i.Y=100
+		i.Y=-100
 		i.X=aleatorio2
 	case 3:
-		i.Y=900
+		i.Y=1100
 		i.X=aleatorio2
 	}
+	
 	i.Tracked=false
 }

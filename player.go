@@ -27,7 +27,7 @@ type tiro struct{
 	tempo int
 }
 func (p *Player) Desenhar_tiro(i int,tempo int){
-	const Tempo_Respawn=5
+	const Tempo_Respawn=30
 	if p.tiros[i].vivo{
 		Angulo:= GetAngle(float64(p.tiros[i].r.X)-float64(p.I[p.tiros[i].id].X),float64(p.I[p.tiros[i].id].Y)-float64(p.tiros[i].r.Y))
 		rl.DrawRectanglePro(p.tiros[i].r,rl.Vector2{X: p.tiros[i].r.Width/2,Y: p.tiros[i].r.Height/2},float32(Angulo),rl.Red)
