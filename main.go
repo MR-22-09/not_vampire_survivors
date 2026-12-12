@@ -19,6 +19,7 @@ func main() {
 	jogador.Velocidade = 5
 	jogador.Textura = rl.LoadTexture("img/player.png")
 	jogador.X, jogador.Y = 468, 468
+	jogador.Tiro_Textura=rl.LoadTexture("img/tiro.png")
 	
 	jogador.tiros = append(jogador.tiros,jogador.Tiro(&jogador.I))
 	jogador.tiros = append(jogador.tiros,jogador.Tiro(&jogador.I))
